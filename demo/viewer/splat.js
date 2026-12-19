@@ -802,21 +802,23 @@ async function main() {
     }
     const resize = () => {
         gl.useProgram(program);
-        const focalScale=innerHeight/camera.height;
+        // A temporarily hidden view can have a zero-size iframe during rotation.
+        const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+        const focalScale=height/camera.height;
         const fx=camera.fx*focalScale,fy=camera.fy*focalScale;
         gl.uniform2fv(u_focal, new Float32Array([fx, fy]));
 
         projectionMatrix = getProjectionMatrix(
             fx,
             fy,
-            innerWidth,
-            innerHeight,
+            width,
+            height,
         );
 
-        gl.uniform2fv(u_viewport, new Float32Array([innerWidth, innerHeight]));
+        gl.uniform2fv(u_viewport, new Float32Array([width, height]));
 
-        gl.canvas.width = Math.round(innerWidth / downsample);
-        gl.canvas.height = Math.round(innerHeight / downsample);
+        gl.canvas.width = Math.round(width / downsample);
+        gl.canvas.height = Math.round(height / downsample);
         gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
 
         gl.uniformMatrix4fv(u_projection, false, projectionMatrix);
