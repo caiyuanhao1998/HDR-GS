@@ -69,14 +69,14 @@ Select a scene and drag the divider to compare **LDR** (left) and **tone-mapped 
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=bathroom"><img src="fig/compare_bathroom.png" width="100%" alt="LDR and HDR comparison for Bathroom"><br>Bath&shy;room</a></td>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=chair"><img src="fig/compare_chair.png" width="100%" alt="LDR and HDR comparison for Chair"><br>Chair</a></td>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=diningroom"><img src="fig/compare_diningroom.png" width="100%" alt="LDR and HDR comparison for Dining Room"><br>Dining Room</a></td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=bathroom"><img src="fig/compare_bathroom.png" width="100%" alt="LDR and HDR comparison for Bathroom"></a><br>Bath&shy;room</td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=chair"><img src="fig/compare_chair.png" width="100%" alt="LDR and HDR comparison for Chair"></a><br>Chair</td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=diningroom"><img src="fig/compare_diningroom.png" width="100%" alt="LDR and HDR comparison for Dining Room"></a><br>Dining Room</td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=dog"><img src="fig/compare_dog.png" width="100%" alt="LDR and HDR comparison for Dog"><br>Dog</a></td>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=sofa"><img src="fig/compare_sofa.png" width="100%" alt="LDR and HDR comparison for Sofa"><br>Sofa</a></td>
-    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=sponza"><img src="fig/compare_sponza.png" width="100%" alt="LDR and HDR comparison for Sponza"><br>Sponza</a></td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=dog"><img src="fig/compare_dog.png" width="100%" alt="LDR and HDR comparison for Dog"></a><br>Dog</td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=sofa"><img src="fig/compare_sofa.png" width="100%" alt="LDR and HDR comparison for Sofa"></a><br>Sofa</td>
+    <td align="center" valign="top" width="33%"><a href="https://caiyuanhao1998.github.io/project/HDR-GS/compare/?scene=sponza"><img src="fig/compare_sponza.png" width="100%" alt="LDR and HDR comparison for Sponza"></a><br>Sponza</td>
   </tr>
 </table>
 
