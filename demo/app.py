@@ -1,4 +1,4 @@
-"""Local HDR-GS studio. A modern UI drives the existing CUDA Python environment."""
+"""Launch the HDR-GS Gradio demo with the active Python interpreter."""
 import argparse
 import copy
 import html
@@ -650,7 +650,8 @@ def make_demo(renderer_python, models_root, outputs, gpu_id, hosted=None, usage=
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--renderer-python', type=Path, required=True)
+    parser.add_argument('--renderer-python', type=Path, default=Path(sys.executable),
+                        help='Python executable for CUDA rendering (defaults to the current interpreter).')
     parser.add_argument('--models-root', type=Path, default=ROOT / 'pretrained_weights')
     parser.add_argument('--outputs', type=Path, default=ROOT / 'demo/outputs')
     parser.add_argument('--gpu-id', default='0')

@@ -84,7 +84,7 @@ Select a scene and drag the divider to compare **LDR** (left) and **tone-mapped 
 
 ## 1. Create Environment
 
-We recommend using [Conda](https://docs.conda.io/en/latest/miniconda.html) to set up the environment.
+Use one [Conda](https://docs.conda.io/en/latest/miniconda.html) environment, `hdr_gs`, for training, evaluation, CUDA rendering, and the Gradio demo. The environment file installs Python 3.10, PyTorch, the Hugging Face CLI, and the demo dependencies together.
 
 ```shell
 git clone https://github.com/caiyuanhao1998/HDR-GS --recursive
@@ -114,17 +114,6 @@ python -c "import torch, diff_gaussian_rasterization, simple_knn._C; print(torch
 ```
 
 For Windows, use a CUDA-compatible Visual Studio build environment and run `set DISTUTILS_USE_SDK=1` in Command Prompt before the extension installation command. The Linux compiler command above is not needed on Windows.
-
-
-Install all Gradio demo dependencies here in the Python 3.11 UI environment.
-
-```shell
-conda create -n hdr_gs_demo python=3.11 pip -y
-conda run -n hdr_gs_demo python -m pip install -r demo/requirements.txt
-```
-
-Keep `hdr_gs` active for Section 3. The Gradio UI runs in `hdr_gs_demo` and calls the CUDA renderer in `hdr_gs`; `CONDA_PREFIX` is filled automatically by Conda. Camera formats and render options are documented in the [rendering guide](docs/rendering.md).
-
 
 &nbsp;
 
@@ -191,7 +180,7 @@ Precomputed videos, interactive Gaussian previews, camera paths and HDR samples 
 From the repository root, download all 12 scene checkpoints from [Hugging Face Model](https://huggingface.co/CaiYuanhao/HDR-GS) into `pretrained_weights/` using the environment installed in Section 1.
 
 ```shell
-conda run --no-capture-output -n hdr_gs_demo hf download CaiYuanhao/HDR-GS --include "config.json" --include "synthetic/**" --include "real/**" --local-dir pretrained_weights
+hf download CaiYuanhao/HDR-GS --include "config.json" "synthetic/**" "real/**" --local-dir pretrained_weights
 ```
 
 The download puts each scene's `point_cloud.ply` and `tone_mapper.pth` in `pretrained_weights/synthetic/<scene>/` or `pretrained_weights/real/<scene>/`. The Bathroom and Sofa directories are `pretrained_weights/synthetic/bathroom/` and `pretrained_weights/synthetic/sofa/`.
@@ -200,13 +189,15 @@ The root `config.json` indexes the scene checkpoints and is used by Hugging Face
 
 ### Gradio demo
 
-Explore paired LDR/HDR videos and Gaussian point clouds for all 12 scenes in the [online demo](https://huggingface.co/spaces/CaiYuanhao/HDR-GS). To launch locally, keep the `hdr_gs` Conda environment active after Section 1.
+Explore paired LDR/HDR videos and Gaussian point clouds for all 12 scenes in the [online demo](https://huggingface.co/spaces/CaiYuanhao/HDR-GS). To launch locally, run the following command from the repository root with `hdr_gs` active.
 
 [![HDR-GS Gradio demo with paired videos and interactive Gaussian point clouds](fig/gradio_demo.png)](https://huggingface.co/spaces/CaiYuanhao/HDR-GS)
 
 ```shell
-conda run --no-capture-output -n hdr_gs_demo python demo/app.py --renderer-python "$CONDA_PREFIX/bin/python" --models-root pretrained_weights --gpu-id 0 --port 7876
+python demo/app.py --port 7876
 ```
+
+Open [http://127.0.0.1:7876](http://127.0.0.1:7876). The demo uses the active Python interpreter for rendering. See the [rendering guide](docs/rendering.md) for model paths, GPU selection, and camera options.
 
 ### LDR rendering
 

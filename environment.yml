@@ -4,8 +4,10 @@ channels:
   - conda-forge
   - defaults
 dependencies:
-  - python=3.7.13
-  - pip=22.3.1
+  - python=3.10
+  - pip>=23,<26
+  - setuptools>=65,<70
+  - wheel
   - cudatoolkit=11.6
   # Select matching CUDA 11.6 builds.
   - pytorch=1.12.1=*cuda11.6*
@@ -13,10 +15,10 @@ dependencies:
   - torchvision=0.13.1=*cu116*
   # Newer MKL removes iJIT_NotifyEvent required by these PyTorch binaries.
   - mkl<2024.1
-  - numpy<2
-  - scipy
-  - pillow<10
-  - plyfile=0.8.1
+  - numpy=1.26.4
+  - scipy>=1.10,<2
+  - pillow>=10,<12
+  - plyfile=1.0.3
   - pyyaml
   - tqdm
   - ninja
@@ -24,3 +26,4 @@ dependencies:
   - imageio-ffmpeg<=0.4.8
   - pip:
     - opencv-python-headless==4.8.1.78
+    - -r demo/requirements.txt
